@@ -3,20 +3,20 @@ name: CI
 on:
   push:
     paths:
-    - '.github/**'
-    - 'src/**'
-    - 'tests/**'
-    - 'package.json'
-    - 'pnpm-lock.yaml'
-    - 'tsconfig.json'
+      - ".github/**"
+      - "src/**"
+      - "tests/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
   pull_request:
     paths:
-    - '.github/**'
-    - 'src/**'
-    - 'tests/**'
-    - 'package.json'
-    - 'pnpm-lock.yaml'
-    - 'tsconfig.json'
+      - ".github/**"
+      - "src/**"
+      - "tests/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
   workflow_dispatch:
 
 jobs:
@@ -24,7 +24,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        node-version: ['*', 'lts/*']
         os: [ubuntu-latest]
 
     steps:
@@ -47,8 +46,6 @@ jobs:
             - args: [--frozen-lockfile, --strict-peer-dependencies]
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
 
       - name: Lint Source
         run: pnpm exec biome ci

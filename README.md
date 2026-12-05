@@ -32,17 +32,40 @@ const { trafficInfos } = await wili.trafficInfoList(options);
 
 ### monitor
 
-Usage: `monitor(rbl, [options])`
+Usage: `monitor(stopId, [options])` or `monitor(options)`
 
-Returns real-time data for a station, including train information such as identifier or accessibility features.
+Returns real-time data for a station, including train information such as identifier or accessibility features. Requires `stopId`, `diva`, or both.
+
+```js
+await wili.monitor(4111);
+await wili.monitor({ diva: 60201040, aArea: true });
+```
 
 #### Parameters:
 
-#### `rbl`
+#### `stopId`
 
 Type: `String`, `Integer`, `Array`
 
-RBL number (Rechnergestütztes Betriebsleitsystem - computer-aided operations control system), can be found this [website](https://till.mabe.at/rbl/?line=214433687&station=231116899).
+Stop ID, formerly known as RBL number (Rechnergestütztes Betriebsleitsystem - computer-aided operations control system), can be found this [website](https://till.mabe.at/rbl/?line=214433687&station=231116899).
+
+##### `options.stopId`
+
+Type: `String`, `Integer`, `Array`
+
+Same as the `stopId` parameter.
+
+##### `options.diva`
+
+Type: `String`, `Integer`, `Array`
+
+DIVA number of a station, returns all of its stops.
+
+##### `options.aArea`
+
+Type: `Boolean`
+
+Include all platforms of the stop's area.
 
 ##### `options.activateTrafficInfo`
 

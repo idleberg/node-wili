@@ -19,14 +19,17 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 
 	/**
 	 * Returns real-time data for a station.
-	 * @param rbl The RBL number.
+	 * @param stopId The stop ID (formerly RBL number), or the monitor options.
 	 * @param options The monitor options.
 	 * @returns The real-time data for the station.
 	 */
-	async function monitor(rbl: Wili.StringNumbers, options: Wili.MonitorOptions = {}): Promise<Wili.MonitorResponse> {
-		const urlParams: Wili.MonitorParams = {
+	async function monitor(
+		stopId: Wili.StringNumbers | Wili.MonitorOptions,
+		options: Wili.MonitorOptions = {},
+	): Promise<Wili.MonitorResponse> {
+		const urlParams: Wili.MonitorOptions = {
 			...options,
-			rbl: rbl,
+			...(typeof stopId === 'object' && !Array.isArray(stopId) ? stopId : { stopId }),
 		};
 
 		return (await apiCall('monitor', urlParams)) as Wili.MonitorResponse;
@@ -60,7 +63,14 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 		const searchParams = new URLSearchParams();
 
 		for (const [key, value] of Object.entries(urlParams)) {
-			if (Array.isArray(value)) {
+			if (value === undefined) {
+				continue;
+			}
+
+			if (typeof value === 'boolean') {
+				// The API only understands 0 and 1
+				searchParams.set(key, value ? '1' : '0');
+			} else if (Array.isArray(value)) {
 				for (const item of value) {
 					searchParams.append(key, String(item));
 				}

@@ -1,13 +1,15 @@
 export type StringNumbers = number | string | number[] | string[];
-export type UrlParams = MonitorParams | NewsListOptions | TrafficInfoOptions;
+export type UrlParams = MonitorOptions | NewsListOptions | TrafficInfoOptions;
 
 export type MonitorOptions = {
 	activateTrafficInfo?: string | string[];
+	/** Include all platforms of the stop's area. */
+	aArea?: boolean;
+	/** DIVA number of a station. */
+	diva?: StringNumbers;
+	/** Stop ID (formerly RBL number). */
+	stopId?: StringNumbers;
 };
-
-export interface MonitorParams extends MonitorOptions {
-	rbl?: StringNumbers;
-}
 
 export type NewsListOptions = {
 	name?: string | string[];

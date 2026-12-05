@@ -32,17 +32,42 @@ const { trafficInfos } = await wili.trafficInfoList(options);
 
 ### monitor
 
-Verwendung: `monitor(rbl, [options])`
+Verwendung: `monitor(stopId, [options])` oder `monitor(options)`
 
 Die Monitor Schnittstelle liefert Echtzeiten oder Planzeiten der nächsten 70 Minuten für einen Haltepunkt.
 
+Benötigt `stopId`, `diva` oder beides.
+
+```js
+await wili.monitor(4111);
+await wili.monitor({ diva: 60201040, aArea: true });
+```
+
 #### Parameter:
 
-#### `rbl`
+#### `stopId`
 
 Typen: `String`, `Integer`, `Array`
 
-RBL Nummer (Rechnergestütztes Betriebsleitsystem), lässt sich [hier](https://till.mabe.at/rbl/?line=214433687&station=231116899) abfragen.
+Haltepunkt-ID, früher RBL Nummer (Rechnergestütztes Betriebsleitsystem), lässt sich [hier](https://till.mabe.at/rbl/?line=214433687&station=231116899) abfragen.
+
+##### `options.stopId`
+
+Typen: `String`, `Integer`, `Array`
+
+Wie der Parameter `stopId`.
+
+##### `options.diva`
+
+Typen: `String`, `Integer`, `Array`
+
+DIVA Nummer einer Haltestelle, liefert alle ihre Haltepunkte.
+
+##### `options.aArea`
+
+Typ: `Boolean`
+
+Bezieht alle Steige des Haltestellenbereichs mit ein.
 
 ##### `options.activateTrafficInfo`
 

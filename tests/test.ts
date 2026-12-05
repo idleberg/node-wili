@@ -48,6 +48,19 @@ test('monitor() returns "monitors" - number[]', () => {
 		.catch();
 });
 
+test('monitor() accepts options only - diva', async () => {
+	const { monitors } = await wl.monitor({ diva: 60201040 });
+
+	assert.ok(monitors.length > 0);
+});
+
+test('monitor() aArea includes all platforms of the area', async () => {
+	const single = await wl.monitor(4111);
+	const area = await wl.monitor(4111, { aArea: true });
+
+	assert.ok(area.monitors.length > single.monitors.length);
+});
+
 test('monitor() throws on API error', async () => {
 	try {
 		await wl.monitor('abc');

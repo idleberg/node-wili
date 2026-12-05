@@ -18,7 +18,7 @@
 	"main": "./lib/index.cjs",
 	"types": "./lib/index.d.cts",
 	"engines": {
-		"node": ">=20"
+		"node": ">=22"
 	},
 	"files": [
 		"lib/",

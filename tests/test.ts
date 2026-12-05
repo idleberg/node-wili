@@ -48,6 +48,15 @@ test('monitor() returns "monitors" - number[]', () => {
 		.catch();
 });
 
+test('monitor() throws on API error', async () => {
+	try {
+		await wl.monitor('abc');
+		assert.unreachable();
+	} catch (error) {
+		assert.match((error as Error).message, 'API 320');
+	}
+});
+
 test('newsList() returns "pois" (relatedLine) - string[]', () => {
 	return Promise.resolve(wl.newsList({ relatedLine: ['37', '38', '41', '42', '43', '44'] }))
 		.then((data) => {

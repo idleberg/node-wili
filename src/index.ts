@@ -95,7 +95,15 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 
 		const response = await fetchParam(url.href);
 		const checkedResponse = await checkStatus(response);
-		const json = (await checkedResponse.json()) as { data: unknown };
+		const json = (await checkedResponse.json()) as {
+			data?: unknown;
+			message?: { value: string; messageCode: number };
+		};
+
+		// The API reports errors with HTTP 200 and a messageCode other than 1 (OK)
+		if (json.message?.messageCode !== 1) {
+			throw new Error(`API ${json.message?.messageCode}: ${json.message?.value} (${url.href})`);
+		}
 
 		return json.data;
 	}

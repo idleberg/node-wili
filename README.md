@@ -34,7 +34,7 @@ const { trafficInfos } = await wili.trafficInfoList(options);
 
 Usage: `monitor(stopId, [options])` or `monitor(options)`
 
-Returns real-time data for a station, including train information such as identifier or accessibility features. Requires `stopId`, `diva`, or both.
+Returns real-time or scheduled departures for the next 70 minutes for a station, including train information such as identifier or accessibility features. Requires `stopId`, `diva`, or both.
 
 ```js
 await wili.monitor(4111);

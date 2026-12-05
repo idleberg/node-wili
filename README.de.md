@@ -34,7 +34,7 @@ const { trafficInfos } = await wili.trafficInfoList(options);
 
 Verwendung: `monitor(stopId, [options])` oder `monitor(options)`
 
-Die Monitor Schnittstelle liefert Echtzeiten oder Planzeiten der nächsten 70 Minuten für einen Haltepunkt.
+Die Monitor Schnittstelle liefert Echtzeiten oder Planzeiten der nächsten 70 Minuten für einen Haltepunkt.
 
 Benötigt `stopId`, `diva` oder beides.
 
@@ -73,13 +73,13 @@ Bezieht alle Steige des Haltestellenbereichs mit ein.
 
 Typen: `String`, `Array`
 
-Störungstypen: `stoerungkurz`, `stoerunglang` oder `aufzugsinfo`.
+Störungstypen: `stoerungkurz`, `stoerunglang` oder `aufzugsinfo`.
 
 ### newsList
 
 Verwendung: `newsList(options)`
 
-Die Schnittstelle liefert Neuigkeiten wie „Aktuelles“ oder „Aufzugswartungen”.
+Die Schnittstelle liefert Neuigkeiten wie „Aktuelles“ oder „Aufzugswartungen“.
 
 #### Optionen
 
@@ -105,7 +105,7 @@ Name der Nachrichtenkategorie, z.B `news` oder `aufzugsservice`.
 
 Verwendung: `trafficInfoList([options])`
 
-Die Schnittstelle liefert Störungen.
+Die Schnittstelle liefert Betriebsstörungen und Aufzugsausfälle.
 
 #### Optionen
 
@@ -125,7 +125,7 @@ Haltepunkt ID der Haltestelle.
 
 Typen: `String`, `Array`
 
-Störungstypen: `stoerungkurz`, `stoerunglang` oder `aufzugsinfo`.
+Störungstypen: `stoerungkurz`, `stoerunglang` oder `aufzugsinfo`.
 
 ## Lizenz
 

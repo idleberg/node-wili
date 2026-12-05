@@ -44,7 +44,7 @@ Type: `String`, `Integer`, `Array`
 
 RBL number (Rechnergestütztes Betriebsleitsystem - computer-aided operations control system), can be found this [website](https://till.mabe.at/rbl/?line=214433687&station=231116899).
 
-##### `options.activeTrafficInfo`
+##### `options.activateTrafficInfo`
 
 Type: `String`, `Array`
 

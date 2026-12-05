@@ -44,7 +44,7 @@ Typen: `String`, `Integer`, `Array`
 
 RBL Nummer (Rechnergestütztes Betriebsleitsystem), lässt sich [hier](https://till.mabe.at/rbl/?line=214433687&station=231116899) abfragen.
 
-##### `options.activeTrafficInfo`
+##### `options.activateTrafficInfo`
 
 Typen: `String`, `Array`
 

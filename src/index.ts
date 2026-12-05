@@ -1,4 +1,6 @@
-import type Wili from '../types/index.d.ts';
+import type * as Wili from './types.ts';
+
+export type * from './types.ts';
 
 /**
  * Creates an instance of the WienerLinien API client.
@@ -21,7 +23,7 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 	 * @param options The monitor options.
 	 * @returns The real-time data for the station.
 	 */
-	async function monitor(rbl: Wili.StringNumbers, options = {}): Promise<Wili.MonitorResponse> {
+	async function monitor(rbl: Wili.StringNumbers, options: Wili.MonitorOptions = {}): Promise<Wili.MonitorResponse> {
 		const urlParams: Wili.MonitorParams = {
 			...options,
 			rbl: rbl,
@@ -35,7 +37,7 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 	 * @param options The news list options.
 	 * @returns The news and information.
 	 */
-	async function newsList(options = {}): Promise<Wili.NewsListResponse> {
+	async function newsList(options: Wili.NewsListOptions = {}): Promise<Wili.NewsListResponse> {
 		return (await apiCall('newsList', options)) as Wili.NewsListResponse;
 	}
 
@@ -44,7 +46,7 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 	 * @param options The traffic info options.
 	 * @returns The traffic information.
 	 */
-	async function trafficInfoList(options = {}): Promise<Wili.TrafficInfoListResponse> {
+	async function trafficInfoList(options: Wili.TrafficInfoOptions = {}): Promise<Wili.TrafficInfoListResponse> {
 		return (await apiCall('trafficInfoList', options)) as Wili.TrafficInfoListResponse;
 	}
 

@@ -29,7 +29,7 @@ export function createWienerLinien(fetchParam = globalThis.fetch) {
 			rbl: rbl,
 		};
 
-		return (await apiCall('/monitor', urlParams)) as Wili.MonitorResponse;
+		return (await apiCall('monitor', urlParams)) as Wili.MonitorResponse;
 	}
 
 	/**
